@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEAD ZONE - 3D Zombie Shooter</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div id="top-bar">
+        <div class="stat">
+          <div class="stat-label">WAVE</div>
+          <div class="stat-value" id="wave-value">1</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">SCORE</div>
+          <div class="stat-value" id="score-value">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">KILLS</div>
+          <div class="stat-value" id="kills-value">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">ZOMBIES</div>
+          <div class="stat-value" id="zombies-value">0</div>
+        </div>
+      </div>
+
+      <div id="kill-feed"></div>
+
+      <div id="crosshair">
+        <div class="cross-line v"></div>
+        <div class="cross-line h"></div>
+        <div class="cross-dot"></div>
+      </div>
+
+      <div id="hit-marker"></div>
+      <div id="damage-vignette"></div>
+
+      <div id="bottom-bar">
+        <div id="health-wrap">
+          <div class="bar-label">HEALTH</div>
+          <div class="bar"><div id="health-fill" class="bar-fill"></div></div>
+          <div class="bar-text" id="health-text">100 / 100</div>
+        </div>
+        <div id="weapon-wrap">
+          <div class="weapon-name" id="weapon-name">RIFLE</div>
+          <div class="ammo" id="ammo-text">30 / 90</div>
+          <div class="hint" id="weapon-hint">[1] Rifle  [2] Pistol  [3] Melee  [R] Reload</div>
+        </div>
+      </div>
+
+      <canvas id="minimap"></canvas>
+    </div>
+
+    <!-- Start screen -->
+    <div id="start-screen">
+      <div class="title">DEAD <span class="accent">ZONE</span></div>
+      <div class="subtitle">Survive the undead waves</div>
+
+      <div class="controls">
+        <div class="ctrl-row"><span class="key">WASD</span> Move</div>
+        <div class="ctrl-row"><span class="key">Mouse</span> Aim</div>
+        <div class="ctrl-row"><span class="key">L-Click</span> Shoot</div>
+        <div class="ctrl-row"><span class="key">Shift</span> Sprint</div>
+        <div class="ctrl-row"><span class="key">Space</span> Jump</div>
+        <div class="ctrl-row"><span class="key">R</span> Reload</div>
+        <div class="ctrl-row"><span class="key">F</span> Melee Punch</div>
+        <div class="ctrl-row"><span class="key">1 / 2 / 3</span> Switch Weapon</div>
+        <div class="ctrl-row"><span class="key">Esc</span> Release Mouse</div>
+      </div>
+
+      <button id="play-btn">PLAY</button>
+      <div class="footer">Click PLAY then click the screen to lock the cursor.</div>
+    </div>
+
+    <!-- Game over -->
+    <div id="game-over" class="hidden">
+      <div class="go-title">YOU DIED</div>
+      <div class="go-stats">
+        <div>Wave reached: <span id="go-wave">1</span></div>
+        <div>Kills: <span id="go-kills">0</span></div>
+        <div>Score: <span id="go-score">0</span></div>
+      </div>
+      <button id="restart-btn">RESTART</button>
+    </div>
+
+    <div id="loading">Loading...</div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
